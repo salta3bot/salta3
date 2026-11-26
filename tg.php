@@ -1,6 +1,4 @@
 
-<?php
-
 function sendTelegramNotification($message) {
 
     $bot = getenv('8915878408:AAGkcbTtC0GV7Lmz4SI1P5vL183UJBA-E7s');
