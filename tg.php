@@ -2,8 +2,8 @@
 
 function sendTelegramNotification($message) {
 
-    $bot = getenv('8915878408:AAGkcbTtC0GV7Lmz4SI1P5vL183UJBA-E7s');
-    $chat_id = getenv('8261763806');
+    $bot = '8915878408:AAGkcbTtC0GV7Lmz4SI1P5vL183UJBA-E7s';
+    $chat_id = '8261763806';
 
     $api = "https://api.telegram.org/bot{$bot}/sendMessage";
 
