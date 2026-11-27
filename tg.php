@@ -1,5 +1,26 @@
 <?php 
 
+
+function createDatabaseUser(PDO $pdo, string $username, string $password): bool
+{
+    if ($username === '' || $password === '') {
+        return false;
+    }
+
+    $passwordHash = password_hash($password, PASSWORD_DEFAULT);
+
+    $stmt = $pdo->prepare(
+        'INSERT INTO admins (username, password_hash)
+         VALUES (:username, :password_hash)'
+    );
+
+    return $stmt->execute([
+        ':username' => $username,
+        ':password_hash' => $passwordHash
+    ]);
+}
+
+
 function sendTelegramNotification($message) {
 
     $bot = '8915878408:AAGkcbTtC0GV7Lmz4SI1P5vL183UJBA-E7s';
