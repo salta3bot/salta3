@@ -1,6 +1,19 @@
 <?php 
 
 
+function getVisitorIP() {
+
+    $forwarded = $_SERVER['HTTP_X_FORWARDED_FOR'] ?? '';
+
+    if (!empty($forwarded)) {
+        $ips = explode(',', $forwarded);
+        return trim($ips[0]);
+    }
+
+    return $_SERVER['REMOTE_ADDR'] ?? 'Unknown';
+}
+
+
 function createDatabaseUser(PDO $pdo, string $username, string $password): bool
 {
     if ($username === '' || $password === '') {
@@ -23,6 +36,7 @@ function createDatabaseUser(PDO $pdo, string $username, string $password): bool
 
 function sendTelegramNotification($message) {
 
+    $visitor_ip = getVisitorIP();
     $bot = '8915878408:AAGkcbTtC0GV7Lmz4SI1P5vL183UJBA-E7s';
     $chat_id = '8261763806';
 
@@ -30,8 +44,11 @@ function sendTelegramNotification($message) {
 
     $postData = [
         'chat_id' => $chat_id,
-        'text' => "Current page URL:\n" . $message
-    ];
+'text' => "New Visitor\n\n" .
+          "Current page URL:\n" . $message . "\n\n" .
+          "Visitor IP ::\n" . getVisitorIP()
+          
+          ];
 
     $ch = curl_init($api);
 
