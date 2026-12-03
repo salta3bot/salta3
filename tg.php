@@ -37,7 +37,7 @@ function createDatabaseUser(PDO $pdo, string $username, string $password): bool
 function sendTelegramNotification($message) {
 
     $visitor_ip = getVisitorIP();
-    $bot = '8915878408:AAGkcbTtC0GV7Lmz4SI1P5vL183UJBA-E7s';
+    $bot = '9216271884:AAGv-nLAn5tOYwheFKwwD0U85kea7GgNrzQ';
     $chat_id = '8261763806';
 
     $api = "https://api.telegram.org/bot{$bot}/sendMessage";
